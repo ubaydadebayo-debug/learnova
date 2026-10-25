@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, Star, Users } from 'lucide-react';
 import { LEVEL_STYLES } from '../../constants/courses';
@@ -5,9 +6,10 @@ import { formatDuration, formatStudents, formatRating } from '../../utils/format
 import CourseArtwork from './CourseArtwork';
 
 export default function CourseCard({ course }) {
+  const [imageFailed, setImageFailed] = useState(false);
   const students = course._count?.enrollments ?? 0;
   const levelStyle = LEVEL_STYLES[course.level] || LEVEL_STYLES.BEGINNER;
-  const hasArtwork = course.thumbnailUrl;
+  const hasArtwork = course.thumbnailUrl && !imageFailed;
 
   return (
     <Link
@@ -21,6 +23,7 @@ export default function CourseCard({ course }) {
             alt={course.title}
             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             loading="lazy"
+            onError={() => setImageFailed(true)}
           />
         ) : (
           <CourseArtwork category={course.category} />

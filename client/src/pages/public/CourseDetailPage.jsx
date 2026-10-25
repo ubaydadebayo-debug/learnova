@@ -49,6 +49,7 @@ export default function CourseDetailPage() {
   const navigate = useNavigate();
   const [enrolling, setEnrolling] = useState(false);
   const [enrollmentError, setEnrollmentError] = useState(null);
+  const [imageFailed, setImageFailed] = useState(false);
 
   const course = useFetch(() => getCourse(id), [id]);
 
@@ -210,8 +211,13 @@ export default function CourseDetailPage() {
         <aside className="h-fit lg:sticky lg:top-24">
           <div className="overflow-hidden rounded-2xl border border-line bg-white">
             <div className="relative flex aspect-[16/9] items-center justify-center bg-gradient-to-br from-primary/15 via-secondary/10 to-surface">
-              {c.thumbnailUrl ? (
-                <img src={c.thumbnailUrl} alt={c.title} className="h-full w-full object-cover" />
+              {c.thumbnailUrl && !imageFailed ? (
+                <img
+                  src={c.thumbnailUrl}
+                  alt={c.title}
+                  className="h-full w-full object-cover"
+                  onError={() => setImageFailed(true)}
+                />
               ) : (
                 <CourseArtwork category={c.category} />
               )}

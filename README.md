@@ -159,7 +159,10 @@ certificates, and receive personalized help from an AI Tutor.
 > across them. Seed data now lives in `prisma/seed-data.js`; `npm run db:seed`
 > remains destructive, while `npm run db:sync` refreshes sample subjects and
 > courses on an existing database without deleting users, enrollments, or
-> progress. The client production build and backend service tests still pass.
+> progress. The homepage ships an AI-generated hero image and every seeded
+> course has subject-specific cover artwork in `client/public/images/courses/`;
+> courses without artwork fall back to generated subject artwork. The client
+> production build and backend service tests still pass.
 
 ---
 

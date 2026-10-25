@@ -76,6 +76,7 @@ export function buildCourseData(course, { instructorId, categoryId }) {
   return {
     title: course.title,
     slug: course.slug,
+    thumbnailUrl: course.thumbnailUrl ?? `/images/courses/${course.slug}.jpg`,
     shortDescription: course.shortDescription,
     description: course.description,
     outcomes: course.outcomes,

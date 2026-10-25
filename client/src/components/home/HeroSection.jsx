@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Award, Compass, LineChart, Sparkles } from 'lucide-react';
 import BrandMark from '../common/BrandMark';
@@ -30,6 +31,8 @@ const CTA_PRIMARY = `${CTA_BASE} bg-primary text-white shadow-sm hover:bg-primar
 const CTA_OUTLINE = `${CTA_BASE} border border-line bg-white text-navy hover:bg-surface`;
 
 export default function HeroSection() {
+  const [heroFailed, setHeroFailed] = useState(false);
+
   return (
     <section
       className="relative isolate overflow-hidden bg-surface"
@@ -95,10 +98,12 @@ export default function HeroSection() {
           >
             <div className="group relative overflow-hidden rounded-[28px] border border-line bg-white shadow-[0_28px_60px_-34px_rgba(15,23,42,0.4)]">
               <div className="relative aspect-[4/5] w-full overflow-hidden bg-gradient-to-br from-primary/15 via-secondary/10 to-surface sm:aspect-[16/12] lg:aspect-[16/15]">
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 opacity-60 [background-image:radial-gradient(circle_at_1px_1px,rgba(15,23,42,0.10)_1px,transparent_0)] [background-size:22px_22px]"
-                />
+                {heroFailed ? (
+                  <>
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 opacity-60 [background-image:radial-gradient(circle_at_1px_1px,rgba(15,23,42,0.10)_1px,transparent_0)] [background-size:22px_22px]"
+                    />
                 <div
                   aria-hidden="true"
                   className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-primary/20 blur-3xl"
@@ -145,6 +150,26 @@ export default function HeroSection() {
                     ))}
                   </ul>
                 </div>
+                  </>
+                ) : (
+                  <>
+                    <img
+                      src="/images/hero-learning.jpg"
+                      alt="A student learning online at a bright desk with a laptop and notebook"
+                      width={768}
+                      height={768}
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
+                      onError={() => setHeroFailed(true)}
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/45 via-navy/5 to-transparent"
+                    />
+                  </>
+                )}
               </div>
             </div>
 
