@@ -12,6 +12,7 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev --name init",
     "prisma:seed": "prisma db seed",
+    "prisma:sync": "node --env-file=.env prisma/sync.js",
     "prisma:studio": "prisma studio",
     "prisma:deploy": "prisma migrate deploy",
     "test": "node --test src/services/*.test.js"

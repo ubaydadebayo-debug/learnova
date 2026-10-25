@@ -91,7 +91,7 @@ export default function ProtectedLayout() {
         </div>
       </nav>
 
-      <main className="flex-1">
+      <main key={pathname} className="animate-page-enter flex-1">
         <Outlet />
       </main>
     </div>

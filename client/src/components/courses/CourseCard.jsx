@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Clock, Star, Users } from 'lucide-react';
 import { LEVEL_STYLES } from '../../constants/courses';
 import { formatDuration, formatStudents, formatRating } from '../../utils/format';
-import CategoryIcon from '../common/CategoryIcon';
+import CourseArtwork from './CourseArtwork';
 
 export default function CourseCard({ course }) {
   const students = course._count?.enrollments ?? 0;
@@ -12,20 +12,18 @@ export default function CourseCard({ course }) {
   return (
     <Link
       to={`/course/${course.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-shadow hover:shadow-md"
+      className="group card-lift flex flex-col overflow-hidden rounded-2xl border border-line bg-white"
     >
       <div className="relative aspect-[16/9] overflow-hidden bg-gradient-to-br from-primary/15 via-secondary/10 to-surface">
         {hasArtwork ? (
           <img
             src={course.thumbnailUrl}
             alt={course.title}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             loading="lazy"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center">
-            <CategoryIcon name={course.category?.icon} className="h-12 w-12 text-primary/40" />
-          </div>
+          <CourseArtwork category={course.category} />
         )}
         <span
           className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-xs font-semibold ${levelStyle}`}

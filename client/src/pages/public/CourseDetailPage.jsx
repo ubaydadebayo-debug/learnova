@@ -18,6 +18,7 @@ import { useFetch } from '../../hooks/useFetch';
 import { getCourse } from '../../services/courseService';
 import Button from '../../components/common/Button';
 import CategoryIcon from '../../components/common/CategoryIcon';
+import CourseArtwork from '../../components/courses/CourseArtwork';
 import { LEVEL_STYLES } from '../../constants/courses';
 import { formatDuration, formatStudents, formatRating } from '../../utils/format';
 import { useAuth } from '../../context/AuthContext';
@@ -212,7 +213,7 @@ export default function CourseDetailPage() {
               {c.thumbnailUrl ? (
                 <img src={c.thumbnailUrl} alt={c.title} className="h-full w-full object-cover" />
               ) : (
-                <CategoryIcon name={c.category?.icon} className="h-14 w-14 text-primary/40" />
+                <CourseArtwork category={c.category} />
               )}
             </div>
 

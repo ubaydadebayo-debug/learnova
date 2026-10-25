@@ -1,10 +1,8 @@
 import { Link } from 'react-router-dom';
-import BrandMark from '../../components/common/BrandMark';
 import {
   ArrowRight,
   Award,
   BookOpen,
-  Bot,
   LineChart,
   Check,
   GraduationCap,
@@ -13,51 +11,109 @@ import {
   Quote,
 } from 'lucide-react';
 import Button from '../../components/common/Button';
+import Reveal from '../../components/common/Reveal';
+import HeroSection from '../../components/home/HeroSection';
+import ExploreSubjects from '../../components/home/ExploreSubjects';
 import CourseCard from '../../components/courses/CourseCard';
 import { useFetch } from '../../hooks/useFetch';
 import { listCourses } from '../../services/courseService';
-import { FEATURE_HIGHLIGHTS, BRAND } from '../../constants';
+import { FEATURE_HIGHLIGHTS } from '../../constants';
 
-const AI_TUTOR_ACTIONS = ['Explain any lesson', 'Simplify hard topics', 'Quiz me', 'Build a study plan'];
+const AI_TUTOR_FEATURES = [
+  'Explain a difficult lesson',
+  'Practice with questions',
+  'Simplify complex topics',
+  'Build a study plan',
+  'Review your mistakes',
+  'Prepare for assessments',
+];
+
+const AI_TUTOR_EXAMPLES = [
+  {
+    subject: 'Physics',
+    question: "I don't understand Newton's second law. Can you explain it simply?",
+    answer:
+      'Of course — it says the acceleration of an object depends on the net force acting on it and its mass. Force = mass × acceleration, so a heavier object needs more force to accelerate the same way.',
+  },
+  {
+    subject: 'Mathematics',
+    question: 'Can you help me work out why a quadratic equation has two solutions?',
+    answer:
+      'Yes! A quadratic has the form ax² + bx + c = 0, so its graph crosses the x-axis up to twice. That is where the two solutions come from — shall we try one together?',
+  },
+];
 
 const HOW_IT_WORKS = [
   {
     step: '01',
     icon: Compass,
     title: 'Create your account',
-    text: 'Sign up free as a student or instructor in under a minute.',
+    text: 'Sign up free as a learner or instructor in under a minute.',
   },
   {
     step: '02',
     icon: BookOpen,
-    title: 'Choose a course',
-    text: 'Browse structured courses and pick the path that fits your goals.',
+    title: 'Choose what you want to learn',
+    text: 'Pick from academic subjects, technology, and skills built for real goals.',
   },
   {
     step: '03',
-    icon: LineChart,
-    title: 'Learn & practice',
-    text: 'Complete lessons, then reinforce them with quizzes and assignments.',
+    icon: Sparkles,
+    title: 'Learn, practice & ask questions',
+    text: 'Work through lessons, test yourself, and ask the AI tutor whenever you are stuck.',
   },
   {
     step: '04',
-    icon: Award,
-    title: 'Track & grow',
-    text: 'See progress at a glance and earn certificates as you finish.',
+    icon: LineChart,
+    title: 'Track your progress',
+    text: 'See how far you have come and keep building on your strengths.',
+  },
+];
+
+const TESTIMONIALS = [
+  {
+    quote:
+      'Algebra used to be the subject I avoided. The step-by-step lessons and the AI tutor explaining things slowly finally made it click.',
+    name: 'Nadia R.',
+    role: 'Mathematics Student',
+  },
+  {
+    quote:
+      'I use Learnova for physics and chemistry revision. The quizzes are short enough to fit around school, and I can see my scores improving each week.',
+    name: 'Tom W.',
+    role: 'Secondary School Learner',
+  },
+  {
+    quote:
+      'The English and writing courses helped me structure essays properly. I finished my course and used the certificate on my application.',
+    name: 'Amara O.',
+    role: 'University Student',
+  },
+  {
+    quote:
+      'I started with computer science and moved into data science. Everything is structured, so I always know what to study next.',
+    name: 'Grace H.',
+    role: 'Technology Learner',
+  },
+  {
+    quote:
+      'I publish my mathematics courses in a weekend and can see exactly which lessons my students find difficult.',
+    name: 'Ada L.',
+    role: 'Instructor',
   },
 ];
 
 function FeaturedCourses() {
-  const featured = useFetch(() => listCourses({ sort: 'popular', limit: 3 }), []);
+  const featured = useFetch(() => listCourses({ sort: 'newest', limit: 6 }), []);
 
   return (
-    <section className="container-page py-20">
+    <Reveal as="section" className="container-page py-20">
       <div className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-secondary">
             Featured Courses
           </p>
-          <h2 className="text-3xl font-extrabold sm:text-4xl">Popular right now</h2>
+          <h2 className="text-3xl font-extrabold sm:text-4xl">Popular learning paths</h2>
         </div>
         <Link
           to="/courses"
@@ -74,7 +130,7 @@ function FeaturedCourses() {
 
       {featured.loading && !featured.data && (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {Array.from({ length: 3 }).map((_, i) => (
+          {Array.from({ length: 6 }).map((_, i) => (
             <div key={i} className="h-80 animate-pulse rounded-2xl border border-line bg-surface" />
           ))}
         </div>
@@ -87,62 +143,27 @@ function FeaturedCourses() {
           ))}
         </div>
       )}
-    </section>
+    </Reveal>
   );
 }
 
 export default function HomePage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-surface">
-        <div className="container-page flex flex-col items-center py-24 text-center sm:py-32">
-          <BrandMark className="h-20 w-20" />
-          <h1 className="mt-8 max-w-3xl text-4xl font-extrabold tracking-tight text-navy sm:text-5xl lg:text-6xl">
-            {BRAND.tagline}
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-navy/60 sm:text-xl">
-            Learnova brings courses, practice, progress tracking, and AI-powered guidance together
-            in one learning platform built to help you learn with confidence.
-          </p>
+      <HeroSection />
 
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-            <Link to="/register">
-              <Button size="lg" className="w-full sm:w-auto">
-                Start Learning
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </Button>
-            </Link>
-            <Link to="/courses">
-              <Button variant="outline" size="lg" className="w-full sm:w-auto">
-                Explore Courses
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* Subjects */}
+      <ExploreSubjects />
 
-      {/* Trust strip */}
-      <section className="border-y border-line bg-white">
-        <div className="container-page grid grid-cols-2 gap-6 py-10 sm:grid-cols-4">
-          {[
-            { icon: BookOpen, label: 'Structured courses' },
-            { icon: Bot, label: 'AI Tutor built-in' },
-            { icon: LineChart, label: 'Track your progress' },
-            { icon: Award, label: 'Earn certificates' },
-          ].map((item) => (
-            <div key={item.label} className="flex items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <item.icon className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <span className="text-sm font-medium text-navy/70">{item.label}</span>
-            </div>
-          ))}
+      {/* Featured courses */}
+      <section className="bg-white">
+        <div className="border-y border-line">
+          <FeaturedCourses />
         </div>
       </section>
 
       {/* Why Learnova */}
-      <section className="container-page py-20">
+      <Reveal as="section" className="container-page py-20">
         <div className="mx-auto mb-12 max-w-2xl text-center">
           <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-secondary">
             Why Learnova
@@ -156,7 +177,7 @@ export default function HomePage() {
           {FEATURE_HIGHLIGHTS.map((feature) => (
             <div
               key={feature.title}
-              className="rounded-2xl border border-line bg-white p-6 transition-shadow hover:shadow-md"
+              className="card-lift group rounded-2xl border border-line bg-white p-6"
             >
               <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <feature.icon className="h-5 w-5" aria-hidden="true" />
@@ -166,105 +187,104 @@ export default function HomePage() {
             </div>
           ))}
         </div>
-      </section>
-
-      {/* Featured courses */}
-      <section className="bg-white">
-        <div className="border-y border-line">
-          <FeaturedCourses />
-        </div>
-      </section>
+      </Reveal>
 
       {/* AI Tutor */}
-      <section className="container-page grid items-center gap-10 py-20 lg:grid-cols-2">
-        <div>
-          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-secondary">
-            Meet your AI Tutor
-          </p>
-          <h2 className="text-3xl font-extrabold sm:text-4xl">
-            Your personal tutor, ready whenever you are
-          </h2>
-          <p className="mt-4 max-w-lg text-navy/60">
-            Learnova's AI Tutor explains lessons in plain language, simplifies tricky topics,
-            quizzes you, and helps you build study plans that adapt to your level.
-          </p>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-            {AI_TUTOR_ACTIONS.map((action) => (
-              <li key={action} className="flex items-center gap-2.5 text-sm text-navy/80">
-                <Check className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />
-                {action}
-              </li>
-            ))}
-          </ul>
-          <Link to="/ai-tutor" className="mt-8 inline-block">
-            <Button variant="outline">
-              Learn about the AI Tutor
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
-          </Link>
-        </div>
-
-        <div className="rounded-2xl border border-line bg-white p-8 shadow-sm">
-          <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <Sparkles className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <div>
-              <p className="font-bold">Ask about any lesson</p>
-              <p className="text-xs text-navy/50">Adapts to your level</p>
-            </div>
-          </div>
-          <div className="mt-6 space-y-3">
-            <div className="rounded-2xl rounded-bl-sm bg-surface p-4 text-sm text-navy/80">
-              Can you explain closures in JavaScript with an example?
-            </div>
-            <div className="w-fit max-w-[90%] rounded-2xl rounded-br-sm bg-primary p-4 text-sm text-white">
-              Of course! Think of a closure as a function that remembers the variables around it.
-              Here's a quick, friendly example...
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="bg-white">
-        <div className="container-page py-20">
-          <div className="mx-auto mb-12 max-w-2xl text-center">
+      <Reveal as="section" className="border-y border-line bg-white">
+        <div className="container-page grid items-center gap-10 py-20 lg:grid-cols-2">
+          <div>
             <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-secondary">
-              How it works
+              Meet your AI Tutor
             </p>
             <h2 className="text-3xl font-extrabold sm:text-4xl">
-              From interest to achievement in four steps
+              Your personal tutor, whenever you need one.
             </h2>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {HOW_IT_WORKS.map((item) => (
-              <div key={item.step} className="rounded-2xl border border-line bg-background p-6">
-                <p className="mb-3 text-sm font-bold text-primary">{item.step}</p>
-                <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <item.icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <h3 className="mb-2 font-bold">{item.title}</h3>
-                <p className="text-sm leading-relaxed text-navy/60">{item.text}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8 text-center">
-            <Link
-              to="/how-it-works"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-dark"
-            >
-              See the full journey
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <p className="mt-4 max-w-lg text-navy/60">
+              Learnova's AI Tutor helps you understand difficult concepts, practice questions,
+              explain lessons in simpler language, and build study plans across your subjects.
+            </p>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {AI_TUTOR_FEATURES.map((feature) => (
+                <li key={feature} className="flex items-center gap-2.5 text-sm text-navy/80">
+                  <Check className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+            <Link to="/ai-tutor" className="mt-8 inline-block">
+              <Button variant="outline">
+                Learn about the AI Tutor
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
             </Link>
           </div>
+
+          <div className="rounded-2xl border border-line bg-white p-8 shadow-sm">
+            <div className="flex items-center gap-3">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <Sparkles className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="font-bold">Ask about any subject</p>
+                <p className="text-xs text-navy/50">Adapts to your level</p>
+              </div>
+            </div>
+            <div className="mt-6 space-y-6">
+              {AI_TUTOR_EXAMPLES.map((example) => (
+                <div key={example.subject} className="space-y-3">
+                  <span className="inline-flex rounded-full bg-secondary/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-secondary">
+                    {example.subject}
+                  </span>
+                  <div className="rounded-2xl rounded-bl-sm bg-surface p-4 text-sm text-navy/80">
+                    {example.question}
+                  </div>
+                  <div className="ml-auto w-fit max-w-[90%] rounded-2xl rounded-br-sm bg-primary p-4 text-sm text-white">
+                    {example.answer}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
-      </section>
+      </Reveal>
+
+      {/* How it works */}
+      <Reveal as="section" className="container-page py-20">
+        <div className="mx-auto mb-12 max-w-2xl text-center">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-secondary">
+            How it works
+          </p>
+          <h2 className="text-3xl font-extrabold sm:text-4xl">
+            From interest to achievement in four steps
+          </h2>
+        </div>
+
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {HOW_IT_WORKS.map((item) => (
+            <div key={item.step} className="card-lift group rounded-2xl border border-line bg-background p-6">
+              <p className="mb-3 text-sm font-bold text-primary">{item.step}</p>
+              <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <item.icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <h3 className="mb-2 font-bold">{item.title}</h3>
+              <p className="text-sm leading-relaxed text-navy/60">{item.text}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-8 text-center">
+          <Link
+            to="/how-it-works"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-dark"
+          >
+            See the full journey
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </Reveal>
 
       {/* Instructor CTA */}
-      <section className="border-y border-line bg-background">
+      <Reveal as="section" className="border-y border-line bg-background">
         <div className="container-page flex flex-col items-center gap-6 py-20 text-center">
           <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
             <GraduationCap className="h-7 w-7" aria-hidden="true" />
@@ -273,8 +293,9 @@ export default function HomePage() {
             Share what you know. Teach on Learnova.
           </h2>
           <p className="max-w-xl text-navy/60">
-            Build structured courses with modules, lessons, quizzes and assignments — then guide
-            your students as they learn.
+            Create structured courses, lessons, quizzes, and assignments that help learners
+            understand, practice, and grow. Join the teachers, tutors, lecturers, and professionals
+            already sharing their expertise.
           </p>
           <Link to="/register">
             <Button size="lg" variant="secondary">
@@ -283,10 +304,10 @@ export default function HomePage() {
             </Button>
           </Link>
         </div>
-      </section>
+      </Reveal>
 
       {/* Testimonials */}
-      <section className="container-page py-20">
+      <Reveal as="section" className="container-page py-20">
         <div className="mx-auto mb-12 max-w-2xl text-center">
           <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-secondary">
             Loved by learners
@@ -294,28 +315,9 @@ export default function HomePage() {
           <h2 className="text-3xl font-extrabold sm:text-4xl">What learners say</h2>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
-          {[
-            {
-              quote:
-                'The structured lessons and friendly AI tutor kept me motivated every single day.',
-              name: 'Grace H.',
-              role: 'Web Development Student',
-            },
-            {
-              quote:
-                'I created my first full course in a weekend and love tracking how my students progress.',
-              name: 'Ada L.',
-              role: 'Instructor',
-            },
-            {
-              quote:
-                'Progress tracking made it obvious what to study next. Earning my certificate felt great.',
-              name: 'Marie C.',
-              role: 'Data Science Student',
-            },
-          ].map((t) => (
-            <figure key={t.name} className="rounded-2xl border border-line bg-white p-6">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {TESTIMONIALS.map((t) => (
+            <figure key={t.name} className="card-lift group rounded-2xl border border-line bg-white p-6">
               <Quote className="mb-4 h-6 w-6 text-primary/40" aria-hidden="true" />
               <blockquote className="text-sm leading-relaxed text-navy/70">
                 “{t.quote}”
@@ -327,13 +329,13 @@ export default function HomePage() {
             </figure>
           ))}
         </div>
-      </section>
+      </Reveal>
 
       {/* Final CTA */}
-      <section className="bg-navy">
+      <Reveal as="section" className="bg-navy">
         <div className="container-page flex flex-col items-center gap-5 py-16 text-center">
           <h2 className="max-w-2xl text-3xl font-extrabold text-white sm:text-4xl">
-            Your learning journey starts here
+            Your learning journey starts here.
           </h2>
           <p className="max-w-xl text-lg text-white/70">
             Create a free account and start learning with Learnova today.
@@ -344,7 +346,7 @@ export default function HomePage() {
             </Button>
           </Link>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

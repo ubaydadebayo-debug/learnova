@@ -148,6 +148,18 @@ certificates, and receive personalized help from an AI Tutor.
 > cross-role access → 403, unauthenticated → 401, cross-owner notifications /
 > certificates → 404, unenrolled course content → 403, other instructor's
 > course analytics → 403. No blockers were found; no code fixes were required.
+>
+> **Post-Stage-14 branding & catalog refresh:** the public site now reflects an
+> academic-first identity. The homepage was redesigned (new hero, subject
+> explorer, AI Tutor preview, testimonials), the primary navigation gained a
+> grouped Courses mega-menu, the footer lists subjects and account links, and
+> the brand mark uses the new `logo-mark.png`. The catalog is organized into
+> three subject groups — Academic Subjects, Technology, and Skills & Career —
+> with 20 categories, and the development seed ships 10 published courses
+> across them. Seed data now lives in `prisma/seed-data.js`; `npm run db:seed`
+> remains destructive, while `npm run db:sync` refreshes sample subjects and
+> courses on an existing database without deleting users, enrollments, or
+> progress. The client production build and backend service tests still pass.
 
 ---
 
@@ -462,6 +474,7 @@ learnova/
 │       │   ├── quizzes/
 │       │   ├── assignments/
 │       │   ├── certificates/
+│       │   ├── home/
 │       │   └── ai/
 │       ├── pages/
 │       │   ├── public/
@@ -492,7 +505,9 @@ learnova/
 │   │   └── server.js
 │   ├── prisma/
 │   │   ├── schema.prisma
-│   │   └── seed.js
+│   │   ├── seed.js
+│   │   ├── seed-data.js
+│   │   └── sync.js
 │   ├── uploads/
 │   ├── .env
 │   └── package.json
@@ -608,6 +623,22 @@ Requires a successful migration:
 ```bash
 npm run db:seed
 ```
+
+`db:seed` is **destructive**: it deletes the development data and recreates the
+sample users, 20 subjects, and 10 published courses from
+`server/prisma/seed-data.js`.
+
+To add or refresh the sample catalog on an existing database **without deleting
+users, enrollments, progress, or locally created content**, use the
+non-destructive sync instead:
+
+```bash
+npm run db:sync
+```
+
+`db:sync` upserts the sample users and subjects, refreshes course metadata, and
+creates any missing sample course modules. Existing modules and learning data
+are left untouched.
 
 ---
 
