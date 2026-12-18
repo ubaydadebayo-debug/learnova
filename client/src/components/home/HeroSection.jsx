@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Award, Compass, LineChart, Sparkles } from 'lucide-react';
 import { BRAND } from '../../constants';
@@ -6,21 +5,6 @@ import { BRAND } from '../../constants';
 const HEADLINE = BRAND.tagline.split('. ').map((line, index, lines) =>
   index < lines.length - 1 ? `${line}.` : line
 );
-
-const SLIDES = [
-  {
-    src: '/images/hero/hero-academic.jpg',
-    position: '68% center',
-  },
-  {
-    src: '/images/hero/hero-technology.jpg',
-    position: '72% center',
-  },
-  {
-    src: '/images/hero/hero-study.jpg',
-    position: '70% center',
-  },
-];
 
 const BENEFITS = [
   { icon: Compass, title: 'Structured Courses', text: 'Modules and guided lessons' },
@@ -34,71 +18,17 @@ const CTA_BASE =
 const CTA_PRIMARY = `${CTA_BASE} bg-primary text-white shadow-lg shadow-primary/25 hover:bg-primary-dark`;
 const CTA_SECONDARY = `${CTA_BASE} border border-white/70 bg-white text-navy hover:bg-white/90`;
 
-const SLIDE_INTERVAL = 5500;
-
-function usePrefersReducedMotion() {
-  const [reducedMotion, setReducedMotion] = useState(
-    () =>
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
-
-  useEffect(() => {
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handleChange = (event) => setReducedMotion(event.matches);
-
-    query.addEventListener('change', handleChange);
-    return () => query.removeEventListener('change', handleChange);
-  }, []);
-
-  return reducedMotion;
-}
-
 export default function HeroSection() {
-  const [activeSlide, setActiveSlide] = useState(0);
-  const reducedMotion = usePrefersReducedMotion();
-
-  useEffect(() => {
-    if (reducedMotion) return undefined;
-
-    const timer = window.setInterval(() => {
-      setActiveSlide((current) => (current + 1) % SLIDES.length);
-    }, SLIDE_INTERVAL);
-
-    return () => window.clearInterval(timer);
-  }, [reducedMotion]);
-
   return (
     <section
       className="relative isolate flex min-h-[620px] w-full items-center overflow-hidden bg-navy sm:min-h-[680px] lg:min-h-[760px]"
       aria-labelledby="hero-heading"
     >
-      <div aria-hidden="true" className="absolute inset-0 -z-10">
-        {SLIDES.map((slide, index) => (
-          <img
-            key={slide.src}
-            src={slide.src}
-            alt=""
-            aria-hidden="true"
-            loading={index === 0 ? 'eager' : 'lazy'}
-            fetchPriority={index === 0 ? 'high' : 'auto'}
-            decoding="async"
-            style={{ objectPosition: slide.position }}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity ease-out ${
-              reducedMotion ? 'duration-0' : 'duration-[850ms]'
-            } ${activeSlide === index ? 'opacity-100' : 'opacity-0'}`}
-          />
-        ))}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute -right-24 -top-28 h-[30rem] w-[30rem] rounded-full bg-primary/25 blur-3xl" />
+        <div className="absolute -bottom-32 -left-28 h-[26rem] w-[26rem] rounded-full bg-secondary/20 blur-3xl" />
+        <div className="absolute inset-0 opacity-[0.12] [background-image:radial-gradient(circle_at_1px_1px,rgba(255,255,255,0.45)_1px,transparent_0)] [background-size:26px_26px]" />
       </div>
-
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/95 via-navy/80 to-navy/60 sm:via-navy/60 sm:to-navy/25"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/70 via-transparent to-transparent"
-      />
 
       <div className="container-page relative pb-24 pt-20 sm:pt-24 lg:pb-28 lg:pt-28">
         <div className="max-w-3xl">
@@ -159,29 +89,6 @@ export default function HeroSection() {
             </li>
           ))}
         </ul>
-      </div>
-
-      <div className="absolute inset-x-0 bottom-6 sm:bottom-8">
-        <div className="container-page">
-          <div className="flex items-center gap-2" role="group" aria-label="Hero slides">
-            {SLIDES.map((slide, index) => (
-              <button
-                key={slide.src}
-                type="button"
-                onClick={() => setActiveSlide(index)}
-                aria-label={`Show hero slide ${index + 1}`}
-                aria-current={activeSlide === index ? 'true' : undefined}
-                className={`h-2.5 rounded-full transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${
-                  activeSlide === index
-                    ? 'w-8 bg-blue-400'
-                    : 'w-2.5 bg-white/45 hover:bg-white/70'
-                }`}
-              >
-                <span className="sr-only">{`Hero slide ${index + 1}`}</span>
-              </button>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );
