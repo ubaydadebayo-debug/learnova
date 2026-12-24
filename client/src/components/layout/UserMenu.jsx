@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, LayoutDashboard, LogOut, UserRound } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import Avatar from '../common/Avatar';
 import { dashboardPathFor, profilePathFor, roleLabel } from '../../utils/roles';
 import { cn } from '../../utils/cn';
 
@@ -34,7 +35,6 @@ export default function UserMenu({ onNavigate = () => {} }) {
   if (!user) return null;
 
   const displayName = `${user.firstName ?? ''} ${user.lastName ?? ''}`.trim() || 'Account';
-  const initials = `${user.firstName?.[0] ?? ''}${user.lastName?.[0] ?? ''}`.toUpperCase() || 'U';
 
   const close = () => setOpen(false);
 
@@ -47,9 +47,7 @@ export default function UserMenu({ onNavigate = () => {} }) {
         aria-expanded={open}
         className="inline-flex h-10 items-center gap-2 rounded-lg border border-line bg-white px-2.5 text-navy transition-colors duration-150 hover:border-primary/40 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
-          {initials}
-        </span>
+        <Avatar name={displayName} src={user.avatarUrl} className="h-6 w-6" />
         <span className="hidden max-w-28 truncate text-sm font-semibold sm:inline">
           {displayName}
         </span>

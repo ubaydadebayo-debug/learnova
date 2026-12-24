@@ -3,6 +3,7 @@ import { Award, BadgeCheck, BadgeX, RefreshCw, Search } from 'lucide-react';
 import { useFetch } from '../../hooks/useFetch';
 import Button from '../../components/common/Button';
 import { verifyCertificate } from '../../services/studentService';
+import { MEDIA } from '../../constants/media';
 
 function VerifiedCard({ certificate }) {
   return (
@@ -25,15 +26,16 @@ function VerifiedCard({ certificate }) {
         </div>
       </div>
 
-      <div className="mt-6 flex flex-col items-center rounded-2xl border border-line bg-white p-10 text-center shadow-sm">
-        <Award className="h-14 w-14 text-primary" aria-hidden="true" />
-        <p className="mt-4 text-xs font-bold uppercase tracking-[0.3em] text-secondary">Certificate of Completion</p>
-        <h1 className="mt-5 text-3xl font-extrabold text-navy sm:text-4xl">
+      <div className="relative mt-6 flex flex-col items-center overflow-hidden rounded-2xl border border-line bg-white p-10 text-center shadow-sm">
+        <img src={MEDIA.sections.certificates} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.1]" />
+        <Award className="relative z-10 h-14 w-14 text-primary" aria-hidden="true" />
+        <p className="relative z-10 mt-4 text-xs font-bold uppercase tracking-[0.3em] text-secondary">Certificate of Completion</p>
+        <h1 className="relative z-10 mt-5 text-3xl font-extrabold text-navy sm:text-4xl">
           {certificate.student.firstName} {certificate.student.lastName}
         </h1>
-        <p className="mt-4 text-sm text-navy/60">has successfully completed the course</p>
-        <h2 className="mt-3 text-2xl font-extrabold text-primary sm:text-3xl">{certificate.course.title}</h2>
-        <div className="mt-8 flex flex-col items-center gap-1.5 text-xs text-navy/45">
+        <p className="relative z-10 mt-4 text-sm text-navy/60">has successfully completed the course</p>
+        <h2 className="relative z-10 mt-3 text-2xl font-extrabold text-primary sm:text-3xl">{certificate.course.title}</h2>
+        <div className="relative z-10 mt-8 flex flex-col items-center gap-1.5 text-xs text-navy/45">
           <p>Certificate No. {certificate.number}</p>
           <p>
             Issued {new Date(certificate.issuedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}

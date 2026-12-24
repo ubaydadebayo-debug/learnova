@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import Button from '../../components/common/Button';
 import Spinner from '../../components/common/Spinner';
 import { listCertificates, verifyCertificate } from '../../services/studentService';
+import { MEDIA } from '../../constants/media';
 
 export default function StudentCertificatesPage() {
   const [certificates, setCertificates] = useState([]);
@@ -74,9 +75,9 @@ export default function StudentCertificatesPage() {
           <Spinner className="border-primary/30 border-t-primary" />
         </div>
       ) : certificates.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-line bg-white p-12 text-center">
-          <Award className="mx-auto h-10 w-10 text-primary/50" aria-hidden="true" />
-          <h2 className="mt-4 text-xl font-bold">No certificates yet</h2>
+        <div className="flex flex-col items-center rounded-2xl border border-dashed border-line bg-white p-12 text-center">
+          <div className="photo-frame h-40 w-64 rounded-xl"><img src={MEDIA.sections.certificates} alt="Graduates celebrating completion" loading="lazy" /></div>
+          <h2 className="mt-5 text-xl font-bold">No certificates yet</h2>
           <p className="mt-2 text-navy/60">Complete a course to unlock a verifiable certificate.</p>
         </div>
       ) : (

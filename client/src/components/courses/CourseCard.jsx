@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, Star, Users } from 'lucide-react';
 import { LEVEL_STYLES } from '../../constants/courses';
+import { courseCover } from '../../constants/media';
 import { formatDuration, formatStudents, formatRating } from '../../utils/format';
 import CourseArtwork from './CourseArtwork';
 
@@ -14,12 +15,12 @@ export default function CourseCard({ course }) {
   return (
     <Link
       to={`/course/${course.slug}`}
-      className="group card-lift flex flex-col overflow-hidden rounded-2xl border border-line bg-white"
+      className="group card-lift flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white"
     >
       <div className="relative aspect-[16/9] overflow-hidden bg-gradient-to-br from-primary/15 via-secondary/10 to-surface">
         {hasArtwork ? (
           <img
-            src={course.thumbnailUrl}
+            src={course.thumbnailUrl || courseCover(course.slug)}
             alt={course.title}
             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             loading="lazy"
@@ -28,6 +29,7 @@ export default function CourseCard({ course }) {
         ) : (
           <CourseArtwork category={course.category} />
         )}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-navy/35 to-transparent" />
         <span
           className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-xs font-semibold ${levelStyle}`}
         >

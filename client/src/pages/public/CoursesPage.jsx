@@ -1,11 +1,13 @@
 import { useEffect, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Search, SlidersHorizontal, BookOpen, RefreshCw, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Search, SlidersHorizontal, RefreshCw, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useFetch } from '../../hooks/useFetch';
 import { listCourses } from '../../services/courseService';
 import { listCategories } from '../../services/categoryService';
 import CourseCard from '../../components/courses/CourseCard';
 import Button from '../../components/common/Button';
+import Reveal from '../../components/common/Reveal';
+import { MEDIA } from '../../constants/media';
 import {
   LEVEL_OPTIONS,
   DURATION_OPTIONS,
@@ -258,10 +260,10 @@ export default function CoursesPage() {
       )}
 
       {!courses.loading && !courses.error && courses.data?.courses?.length === 0 && (
-        <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-line py-20 text-center">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-            <BookOpen className="h-7 w-7" aria-hidden="true" />
-          </span>
+        <Reveal className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-line py-16 text-center">
+          <div className="photo-frame h-40 w-64 rounded-xl">
+            <img src={MEDIA.sections.studySession} alt="Students learning together" loading="lazy" />
+          </div>
           <h2 className="text-xl font-bold">No courses match your filters</h2>
           <p className="max-w-md text-sm text-navy/60">
             Try changing your search or clearing filters to see more courses.
@@ -271,14 +273,16 @@ export default function CoursesPage() {
               Clear Filters
             </Button>
           )}
-        </div>
+        </Reveal>
       )}
 
       {!courses.loading && !courses.error && courses.data?.courses?.length > 0 && (
         <>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {courses.data.courses.map((course) => (
-              <CourseCard key={course.id} course={course} />
+            {courses.data.courses.map((course, index) => (
+              <Reveal key={course.id} delay={(index % 3) * 80} className="h-full">
+                <CourseCard course={course} />
+              </Reveal>
             ))}
           </div>
 

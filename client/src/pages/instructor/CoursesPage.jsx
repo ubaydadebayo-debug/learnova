@@ -11,6 +11,7 @@ import {
 } from '../../services/instructorService';
 import { LEVEL_STYLES } from '../../constants/courses';
 import { formatDuration } from '../../utils/format';
+import { MEDIA } from '../../constants/media';
 import { useAuth } from '../../context/AuthContext';
 
 const STATUS_STYLES = {
@@ -110,8 +111,8 @@ export default function InstructorCoursesPage() {
           <Spinner className="border-primary/30 border-t-primary" />
         </div>
       ) : courses && courses.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-line bg-white p-12 text-center">
-          <BookOpen className="mx-auto mb-4 h-10 w-10 text-primary/50" />
+        <div className="flex flex-col items-center rounded-2xl border border-dashed border-line bg-white p-12 text-center">
+          <div className="photo-frame mb-5 h-40 w-64 rounded-xl"><img src={MEDIA.sections.instructorTeaching} alt="Instructor teaching a class" loading="lazy" /></div>
           <h2 className="text-xl font-bold">No courses yet</h2>
           <p className="mx-auto mt-2 max-w-md text-navy/60">
             Create your first course to start building modules, lessons and quizzes.

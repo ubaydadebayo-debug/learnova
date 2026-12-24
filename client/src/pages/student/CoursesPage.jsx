@@ -1,10 +1,11 @@
-import { BookOpen, PlayCircle, RefreshCw } from 'lucide-react';
+import { PlayCircle, RefreshCw } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import Button from '../../components/common/Button';
 import Spinner from '../../components/common/Spinner';
 import { listMyCourses } from '../../services/studentService';
 import { formatDuration } from '../../utils/format';
+import { MEDIA } from '../../constants/media';
 
 export default function StudentCoursesPage() {
   const [courses, setCourses] = useState([]);
@@ -23,7 +24,7 @@ export default function StudentCoursesPage() {
     <div className="mb-8"><p className="mb-2 text-sm font-semibold uppercase tracking-wider text-secondary">Learning</p><h1 className="text-3xl font-extrabold">My courses</h1><p className="mt-2 text-navy/60">Pick up where you left off.</p></div>
     {loading && <div className="flex justify-center py-20"><Spinner className="border-primary/30 border-t-primary" /></div>}
     {error && <div className="flex flex-col items-center gap-4 rounded-2xl border border-line bg-white py-16 text-center"><p className="text-error">{error.message}</p><Button variant="outline" onClick={load}><RefreshCw className="h-4 w-4" aria-hidden="true" />Try again</Button></div>}
-    {!loading && !error && courses.length === 0 && <div className="rounded-2xl border border-dashed border-line bg-white p-12 text-center"><BookOpen className="mx-auto h-10 w-10 text-primary/50" aria-hidden="true" /><h2 className="mt-4 text-xl font-bold">No courses yet</h2><p className="mt-2 text-navy/60">Find a course and start building your skills.</p><Link to="/courses" className="mt-5 inline-block"><Button>Explore courses</Button></Link></div>}
+    {!loading && !error && courses.length === 0 && <div className="flex flex-col items-center rounded-2xl border border-dashed border-line bg-white p-12 text-center"><div className="photo-frame h-40 w-64 rounded-xl"><img src={MEDIA.sections.studySession} alt="Students learning together" loading="lazy" /></div><h2 className="mt-5 text-xl font-bold">No courses yet</h2><p className="mt-2 text-navy/60">Find a course and start building your skills.</p><Link to="/courses" className="mt-5 inline-block"><Button>Explore courses</Button></Link></div>}
     {!loading && !error && courses.length > 0 && <div className="grid gap-5 md:grid-cols-2">{courses.map((item) => <CourseCard key={item.enrollment.id} item={item} />)}</div>}
   </section>;
 }

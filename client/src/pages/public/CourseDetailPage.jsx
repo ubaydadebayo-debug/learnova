@@ -4,7 +4,6 @@ import {
   BookOpen,
   Clock,
   FileText,
-  GraduationCap,
   ListOrdered,
   RefreshCw,
   Star,
@@ -16,10 +15,12 @@ import {
 } from 'lucide-react';
 import { useFetch } from '../../hooks/useFetch';
 import { getCourse } from '../../services/courseService';
+import Avatar from '../../components/common/Avatar';
 import Button from '../../components/common/Button';
 import CategoryIcon from '../../components/common/CategoryIcon';
 import CourseArtwork from '../../components/courses/CourseArtwork';
 import { LEVEL_STYLES } from '../../constants/courses';
+import { courseCover } from '../../constants/media';
 import { formatDuration, formatStudents, formatRating } from '../../utils/format';
 import { useAuth } from '../../context/AuthContext';
 import { enrollInCourse } from '../../services/studentService';
@@ -211,11 +212,11 @@ export default function CourseDetailPage() {
         <aside className="h-fit lg:sticky lg:top-24">
           <div className="overflow-hidden rounded-2xl border border-line bg-white">
             <div className="relative flex aspect-[16/9] items-center justify-center bg-gradient-to-br from-primary/15 via-secondary/10 to-surface">
-              {c.thumbnailUrl && !imageFailed ? (
+              {(c.thumbnailUrl || c.slug) && !imageFailed ? (
                 <img
-                  src={c.thumbnailUrl}
+                  src={c.thumbnailUrl || courseCover(c.slug)}
                   alt={c.title}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-105"
                   onError={() => setImageFailed(true)}
                 />
               ) : (
@@ -240,17 +241,11 @@ export default function CourseDetailPage() {
                   Instructor
                 </p>
                 <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    {c.instructor?.avatarUrl ? (
-                      <img
-                        src={c.instructor.avatarUrl}
-                        alt={instructorName}
-                        className="h-full w-full rounded-full object-cover"
-                      />
-                    ) : (
-                      <GraduationCap className="h-5 w-5" aria-hidden="true" />
-                    )}
-                  </span>
+                  <Avatar
+                    name={instructorName}
+                    src={c.instructor?.avatarUrl}
+                    className="h-11 w-11"
+                  />
                   <div className="min-w-0">
                     <p className="truncate text-sm font-bold text-navy">{instructorName}</p>
                     {c.instructor?.title && (

@@ -23,6 +23,11 @@
   --animate-hero-rise: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-page-enter: page-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-shimmer: shimmer 1.8s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-drift: drift 16s ease-in-out infinite alternate;
+  --animate-soft-pulse: soft-pulse 4s ease-in-out infinite;
+  --animate-photo-in: photo-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes hero-rise {
@@ -56,6 +61,50 @@
 
   to {
     background-position: 200% 0;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(32px, -24px, 0) scale(1.12);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
@@ -130,6 +179,71 @@
     background-image: radial-gradient(circle at 1px 1px, rgb(15 23 42 / 0.1) 1px, transparent 0);
     background-size: 22px 22px;
   }
+
+  /* Stock photo frames: sleek zoom, subtle sheen and soft shadow on hover */
+  .photo-frame {
+    @apply relative overflow-hidden rounded-2xl;
+    box-shadow: 0 18px 45px -24px rgb(15 23 42 / 0.45);
+  }
+
+  .photo-frame img {
+    @apply h-full w-full object-cover;
+    transition:
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.5s ease;
+  }
+
+  .photo-frame:hover img,
+  .group:hover .photo-frame img {
+    transform: scale(1.06);
+  }
+
+  .photo-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      transparent 35%,
+      rgb(255 255 255 / 0.18) 50%,
+      transparent 65%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .group:hover .photo-frame::after,
+  .photo-frame:hover::after {
+    transform: translateX(120%);
+  }
+
+  .image-shade {
+    background: linear-gradient(180deg, rgb(15 23 42 / 0.04) 35%, rgb(15 23 42 / 0.68) 100%);
+  }
+
+  .avatar-photo {
+    @apply h-full w-full rounded-full object-cover;
+  }
+
+  .btn-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-sheen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.22) 50%, transparent 70%);
+    transform: translateX(-130%);
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-sheen:hover::after {
+    transform: translateX(130%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -139,7 +253,12 @@
 
   .animate-hero-rise,
   .animate-page-enter,
-  .animate-shimmer {
+  .animate-shimmer,
+  .animate-float,
+  .animate-float-slow,
+  .animate-drift,
+  .animate-soft-pulse,
+  .animate-photo-in {
     animation: none;
   }
 

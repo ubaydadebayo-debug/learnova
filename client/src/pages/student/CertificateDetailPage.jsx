@@ -5,6 +5,7 @@ import Button from '../../components/common/Button';
 import Spinner from '../../components/common/Spinner';
 import { useFetch } from '../../hooks/useFetch';
 import { downloadCertificate, getCertificate } from '../../services/studentService';
+import { MEDIA } from '../../constants/media';
 
 function CertificateFrame({ certificate }) {
   const course = certificate.course;
@@ -16,6 +17,12 @@ function CertificateFrame({ certificate }) {
 
   return (
     <div className="relative overflow-hidden rounded-2xl border-2 border-primary/40 bg-white p-6 shadow-sm sm:p-10">
+      <img
+        src={MEDIA.sections.certificates}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.12]"
+      />
       <div className="pointer-events-none absolute inset-3 rounded-xl border border-secondary/40" aria-hidden="true" />
       <div className="relative flex min-h-[340px] flex-col items-center justify-center text-center">
         <Award className="h-12 w-12 text-primary" aria-hidden="true" />

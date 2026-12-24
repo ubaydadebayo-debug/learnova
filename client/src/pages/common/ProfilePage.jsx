@@ -4,6 +4,7 @@ import Button from '../../components/common/Button';
 import Spinner from '../../components/common/Spinner';
 import { getProfile, updateProfile } from '../../services/userService';
 import { useAuth } from '../../context/AuthContext';
+import Avatar from '../../components/common/Avatar';
 
 const inputClasses = 'w-full rounded-lg border border-line bg-white px-4 py-2.5 text-sm text-navy focus:border-primary focus:outline-2 focus:outline-primary';
 
@@ -52,6 +53,13 @@ export default function ProfilePage() {
       <div className="mb-8 flex items-center gap-3">
         <UserRound className="h-7 w-7 text-primary" aria-hidden="true" />
         <div><p className="text-sm font-semibold uppercase tracking-wider text-secondary">Account</p><h1 className="text-3xl font-extrabold">Profile</h1></div>
+      </div>
+      <div className="mb-6 flex items-center gap-4 rounded-2xl border border-line bg-white p-5">
+        <Avatar name={`${form.firstName} ${form.lastName}`} className="h-16 w-16" />
+        <div>
+          <p className="text-lg font-bold">{form.firstName} {form.lastName}</p>
+          <p className="text-sm text-navy/60">{form.title || 'Learnova member'}</p>
+        </div>
       </div>
       <form onSubmit={handleSubmit} className="max-w-2xl space-y-5 rounded-2xl border border-line bg-white p-6">
         {loadError && <div className="flex items-center justify-between gap-4 rounded-lg border border-error/30 bg-error/10 px-4 py-3 text-sm text-error" role="status"><span>{loadError}</span><Button type="button" size="sm" variant="outline" onClick={loadProfile}><RefreshCw className="h-4 w-4" aria-hidden="true" />Try again</Button></div>}

@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 import Button from '../../components/common/Button';
 import Spinner from '../../components/common/Spinner';
 import { getProgressSummary, listMyCourses } from '../../services/studentService';
+import { MEDIA } from '../../constants/media';
 
 export default function StudentDashboardPage() {
   const { user } = useAuth();
@@ -66,7 +67,7 @@ export default function StudentDashboardPage() {
               <Link to={`/student/learn/${summary.continue.courseId}/${summary.continue.lessonId}`} className="mt-5 inline-block"><Button><PlayCircle className="h-4 w-4" aria-hidden="true" />Continue lesson</Button></Link>
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-line bg-white p-8 text-center"><p className="text-navy/60">Enroll in a course to start learning.</p><Link to="/courses" className="mt-4 inline-block"><Button variant="outline">Browse courses</Button></Link></div>
+            <div className="flex flex-col items-center rounded-2xl border border-dashed border-line bg-white p-8 text-center"><div className="photo-frame h-36 w-56 rounded-xl"><img src={MEDIA.sections.studySession} alt="Students studying together" loading="lazy" /></div><p className="mt-4 text-navy/60">Enroll in a course to start learning.</p><Link to="/courses" className="mt-4 inline-block"><Button variant="outline">Browse courses</Button></Link></div>
           )}
         </section>
 

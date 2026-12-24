@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Button from '../../components/common/Button';
 import Spinner from '../../components/common/Spinner';
+import Avatar from '../../components/common/Avatar';
+import { MEDIA } from '../../constants/media';
 import { getInstructorAnalytics, getCourseAnalytics, listCourseStudents } from '../../services/instructorService';
 
 export default function InstructorAnalyticsPage() {
@@ -80,9 +82,9 @@ export default function InstructorAnalyticsPage() {
       </div>
 
       {(analytics?.courses ?? []).length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-line bg-white p-12 text-center">
-          <TrendingUp className="mx-auto h-10 w-10 text-primary/50" aria-hidden="true" />
-          <h2 className="mt-4 text-xl font-bold">No analytics yet</h2>
+        <div className="flex flex-col items-center rounded-2xl border border-dashed border-line bg-white p-12 text-center">
+          <div className="photo-frame h-40 w-64 rounded-xl"><img src={MEDIA.sections.studySession} alt="Students learning together" loading="lazy" /></div>
+          <h2 className="mt-5 text-xl font-bold">No analytics yet</h2>
           <p className="mt-2 text-navy/60">Once students enroll and complete lessons, insights will appear here.</p>
         </div>
       ) : (
@@ -152,7 +154,7 @@ export default function InstructorAnalyticsPage() {
                       <tr key={entry.enrollmentId} className="hover:bg-surface/40">
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3">
-                            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary"><Users className="h-4 w-4" aria-hidden="true" /></span>
+                            <Avatar name={`${entry.student.firstName} ${entry.student.lastName}`} className="h-9 w-9" />
                             <div>
                               <p className="font-semibold">{entry.student.firstName} {entry.student.lastName}</p>
                               <p className="text-xs text-navy/50">{entry.student.email}</p>

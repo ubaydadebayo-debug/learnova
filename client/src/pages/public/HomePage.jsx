@@ -10,6 +10,7 @@ import {
   Sparkles,
   Quote,
 } from 'lucide-react';
+import Avatar from '../../components/common/Avatar';
 import Button from '../../components/common/Button';
 import Reveal from '../../components/common/Reveal';
 import HeroSection from '../../components/home/HeroSection';
@@ -18,6 +19,7 @@ import CourseCard from '../../components/courses/CourseCard';
 import { useFetch } from '../../hooks/useFetch';
 import { listCourses } from '../../services/courseService';
 import { FEATURE_HIGHLIGHTS } from '../../constants';
+import { MEDIA } from '../../constants/media';
 
 const AI_TUTOR_FEATURES = [
   'Explain a difficult lesson',
@@ -76,30 +78,35 @@ const TESTIMONIALS = [
       'Algebra used to be the subject I avoided. The step-by-step lessons and the AI tutor explaining things slowly finally made it click.',
     name: 'Nadia R.',
     role: 'Mathematics Student',
+    avatar: MEDIA.people.nadia,
   },
   {
     quote:
       'I use Learnova for physics and chemistry revision. The quizzes are short enough to fit around school, and I can see my scores improving each week.',
     name: 'Tom W.',
     role: 'Secondary School Learner',
+    avatar: MEDIA.people.tom,
   },
   {
     quote:
       'The English and writing courses helped me structure essays properly. I finished my course and used the certificate on my application.',
     name: 'Amara O.',
     role: 'University Student',
+    avatar: MEDIA.people.amara,
   },
   {
     quote:
       'I started with computer science and moved into data science. Everything is structured, so I always know what to study next.',
     name: 'Grace H.',
     role: 'Technology Learner',
+    avatar: MEDIA.people.grace,
   },
   {
     quote:
       'I publish my mathematics courses in a weekend and can see exactly which lessons my students find difficult.',
     name: 'Ada L.',
     role: 'Instructor',
+    avatar: MEDIA.people.ada,
   },
 ];
 
@@ -138,8 +145,10 @@ function FeaturedCourses() {
 
       {!featured.loading && !featured.error && featured.data?.courses?.length > 0 && (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.data.courses.map((course) => (
-            <CourseCard key={course.id} course={course} />
+          {featured.data.courses.map((course, index) => (
+            <Reveal key={course.id} delay={(index % 3) * 90} className="h-full">
+              <CourseCard course={course} />
+            </Reveal>
           ))}
         </div>
       )}
@@ -174,17 +183,18 @@ export default function HomePage() {
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURE_HIGHLIGHTS.map((feature) => (
-            <div
+          {FEATURE_HIGHLIGHTS.map((feature, index) => (
+            <Reveal
               key={feature.title}
+              delay={(index % 3) * 80}
               className="card-lift group rounded-2xl border border-line bg-white p-6"
             >
-              <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
                 <feature.icon className="h-5 w-5" aria-hidden="true" />
               </span>
               <h3 className="mb-2 text-lg font-bold">{feature.title}</h3>
               <p className="text-sm leading-relaxed text-navy/60">{feature.description}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </Reveal>
@@ -221,8 +231,8 @@ export default function HomePage() {
 
           <div className="rounded-2xl border border-line bg-white p-8 shadow-sm">
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <Sparkles className="h-5 w-5" aria-hidden="true" />
+              <span className="photo-frame relative h-11 w-11 rounded-xl">
+                <img src={MEDIA.sections.aiTutor} alt="AI Tutor" loading="lazy" />
               </span>
               <div>
                 <p className="font-bold">Ask about any subject</p>
@@ -260,15 +270,19 @@ export default function HomePage() {
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {HOW_IT_WORKS.map((item) => (
-            <div key={item.step} className="card-lift group rounded-2xl border border-line bg-background p-6">
+          {HOW_IT_WORKS.map((item, index) => (
+            <Reveal
+              key={item.step}
+              delay={index * 90}
+              className="card-lift group rounded-2xl border border-line bg-background p-6"
+            >
               <p className="mb-3 text-sm font-bold text-primary">{item.step}</p>
-              <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110">
                 <item.icon className="h-5 w-5" aria-hidden="true" />
               </span>
               <h3 className="mb-2 font-bold">{item.title}</h3>
               <p className="text-sm leading-relaxed text-navy/60">{item.text}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
 
@@ -285,24 +299,33 @@ export default function HomePage() {
 
       {/* Instructor CTA */}
       <Reveal as="section" className="border-y border-line bg-background">
-        <div className="container-page flex flex-col items-center gap-6 py-20 text-center">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-            <GraduationCap className="h-7 w-7" aria-hidden="true" />
-          </span>
-          <h2 className="max-w-2xl text-3xl font-extrabold sm:text-4xl">
-            Share what you know. Teach on Learnova.
-          </h2>
-          <p className="max-w-xl text-navy/60">
-            Create structured courses, lessons, quizzes, and assignments that help learners
-            understand, practice, and grow. Join the teachers, tutors, lecturers, and professionals
-            already sharing their expertise.
-          </p>
-          <Link to="/register">
-            <Button size="lg" variant="secondary">
-              Become an Instructor
-              <ArrowRight className="h-5 w-5" aria-hidden="true" />
-            </Button>
-          </Link>
+        <div className="container-page grid items-center gap-10 py-20 lg:grid-cols-2">
+          <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+            <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+              <GraduationCap className="h-7 w-7" aria-hidden="true" />
+            </span>
+            <h2 className="max-w-2xl text-3xl font-extrabold sm:text-4xl">
+              Share what you know. Teach on Learnova.
+            </h2>
+            <p className="mt-4 max-w-xl text-navy/60">
+              Create structured courses, lessons, quizzes, and assignments that help learners
+              understand, practice, and grow. Join the teachers, tutors, lecturers, and professionals
+              already sharing their expertise.
+            </p>
+            <Link to="/register" className="mt-8">
+              <Button size="lg" variant="secondary">
+                Become an Instructor
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </Button>
+            </Link>
+          </div>
+          <div className="photo-frame animate-photo-in aspect-[4/3] border border-white/60">
+            <img
+              src={MEDIA.sections.instructorTeaching}
+              alt="Instructor teaching and guiding learners"
+              loading="lazy"
+            />
+          </div>
         </div>
       </Reveal>
 
@@ -316,33 +339,50 @@ export default function HomePage() {
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {TESTIMONIALS.map((t) => (
-            <figure key={t.name} className="card-lift group rounded-2xl border border-line bg-white p-6">
+          {TESTIMONIALS.map((t, index) => (
+            <Reveal
+              key={t.name}
+              delay={(index % 3) * 90}
+              as="figure"
+              className="card-lift group h-full rounded-2xl border border-line bg-white p-6"
+            >
               <Quote className="mb-4 h-6 w-6 text-primary/40" aria-hidden="true" />
               <blockquote className="text-sm leading-relaxed text-navy/70">
                 “{t.quote}”
               </blockquote>
-              <figcaption className="mt-5 border-t border-line pt-4">
-                <p className="text-sm font-bold">{t.name}</p>
-                <p className="text-xs text-navy/50">{t.role}</p>
+              <figcaption className="mt-5 flex items-center gap-3 border-t border-line pt-4">
+                <Avatar src={t.avatar} name={t.name} className="h-10 w-10" />
+                <div>
+                  <p className="text-sm font-bold">{t.name}</p>
+                  <p className="text-xs text-navy/50">{t.role}</p>
+                </div>
               </figcaption>
-            </figure>
+            </Reveal>
           ))}
         </div>
       </Reveal>
 
       {/* Final CTA */}
-      <Reveal as="section" className="bg-navy">
-        <div className="container-page flex flex-col items-center gap-5 py-16 text-center">
+      <Reveal as="section" className="relative isolate overflow-hidden bg-navy">
+        <img
+          src={MEDIA.sections.studySession}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="absolute inset-0 -z-10 h-full w-full object-cover opacity-25"
+        />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/95 via-navy/85 to-navy/70" />
+        <div className="container-page flex flex-col items-center gap-5 py-20 text-center">
           <h2 className="max-w-2xl text-3xl font-extrabold text-white sm:text-4xl">
             Your learning journey starts here.
           </h2>
-          <p className="max-w-xl text-lg text-white/70">
+          <p className="max-w-xl text-lg text-white/75">
             Create a free account and start learning with Learnova today.
           </p>
           <Link to="/register">
             <Button size="lg" variant="secondary">
               Start Learning
+              <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </Button>
           </Link>
         </div>

@@ -159,11 +159,13 @@ certificates, and receive personalized help from an AI Tutor.
 > across them. Seed data now lives in `prisma/seed-data.js`; `npm run db:seed`
 > remains destructive, while `npm run db:sync` refreshes sample subjects and
 > courses on an existing database without deleting users, enrollments, or
-> progress. The homepage hero is a CSS-only navy composition (no photography)
-> with layered gradient accents, and every seeded course has subject-specific
-> cover artwork in `client/public/images/courses/`; courses without artwork
-> fall back to generated subject artwork. The client production build and
-> backend service tests still pass.
+> progress. The homepage hero pairs its navy composition with curated stock PNG
+> photography, and every seeded course has subject-specific PNG cover artwork in
+> `client/public/images/courses/`; courses without artwork fall back to
+> subject-matched stock PNGs via `CourseArtwork`. Section visuals, subject
+> tiles, and user avatars also use curated stock PNGs with subtle reveal, float,
+> and photo-entry animations throughout the site. The client production build
+> and backend service tests still pass.
 
 ---
 
@@ -667,6 +669,17 @@ Backend: http://localhost:5000
 ```bash
 npm run dev
 ```
+
+## Desktop App (Windows)
+
+Double-click the **Learnova** shortcut on your Desktop (or run
+`start-learnova-desktop.bat`). It checks/starts PostgreSQL, starts the API and
+frontend if needed, and opens Learnova in a standalone Google Chrome app
+window (no browser tabs or address bar) with a dedicated profile at
+`%LOCALAPPDATA%\LearnovaDesktop`.
+
+The shortcut points to `start-learnova-desktop.bat`, which runs
+`start-learnova-desktop.ps1`; `learnova.ico` is the app/shortcut icon.
 
 ---
 

@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, Briefcase, GraduationCap, Monitor } from 'lucide-
 import { useFetch } from '../../hooks/useFetch';
 import { listCategories } from '../../services/categoryService';
 import { CATEGORY_GROUPS, FEATURED_SUBJECT_SLUGS, SUBJECT_BY_SLUG } from '../../constants';
+import { MEDIA, subjectImage } from '../../constants/media';
 import CategoryIcon from '../common/CategoryIcon';
 import Reveal from '../common/Reveal';
 
@@ -91,22 +92,33 @@ export default function ExploreSubjects() {
               <Link
                 key={subject.slug}
                 to={`/courses?category=${subject.slug}`}
-                className="group card-lift flex h-full flex-col rounded-2xl border border-line bg-white p-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="group card-lift flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <CategoryIcon name={subject.icon} className="h-5 w-5" />
-                </span>
-                <h4 className="font-heading text-lg font-bold text-navy">{subject.name}</h4>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-navy/60">
-                  {subject.description}
-                </p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
-                  {courses ?? 'Browse subject'}
-                  <ArrowRight
-                    className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-                    aria-hidden="true"
+                <div className="relative aspect-[16/9] overflow-hidden bg-navy">
+                  <img
+                    src={subjectImage(subject.slug)}
+                    alt={`${subject.name} learning resources`}
+                    className="animate-photo-in h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    loading="lazy"
                   />
-                </span>
+                  <div aria-hidden="true" className="image-shade absolute inset-0" />
+                  <span className="absolute bottom-3 left-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/30 bg-white/90 text-primary shadow-sm backdrop-blur">
+                    <CategoryIcon name={subject.icon} className="h-5 w-5" />
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <h4 className="font-heading text-lg font-bold text-navy">{subject.name}</h4>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-navy/60">
+                    {subject.description}
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
+                    {courses ?? 'Browse subject'}
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </div>
               </Link>
             );
           })}
@@ -124,15 +136,26 @@ export default function ExploreSubjects() {
           const GroupIcon = GROUP_ICONS[group.id] ?? BookOpen;
           return (
             <div key={group.id} className="rounded-2xl border border-line bg-white p-6">
-              <div className="mb-5 flex items-start gap-3">
+              <div className="mb-5 flex items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-secondary/10 text-secondary">
                   <GroupIcon className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <div>
+                <div className="min-w-0 flex-1">
                   <h3 className="font-heading font-bold text-navy">{group.label}</h3>
                   <p className="mt-0.5 text-xs leading-relaxed text-navy/55">
                     {group.description}
                   </p>
+                </div>
+                <div className="photo-frame hidden h-14 w-24 shrink-0 rounded-xl sm:block">
+                  <img
+                    src={
+                      group.id === 'technology'
+                        ? MEDIA.subjects['computer-science']
+                        : MEDIA.sections.instructorTeaching
+                    }
+                    alt={`${group.label} learning`}
+                    loading="lazy"
+                  />
                 </div>
               </div>
               <ul className="grid gap-1 sm:grid-cols-2">
